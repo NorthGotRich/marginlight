@@ -1,5 +1,6 @@
 .build/
 ScreenDraw.app/
+Marginlight.app/
 Resources/AppIcon.iconset/
 Resources/AppIconDark.iconset/
 Resources/Assets.xcassets/

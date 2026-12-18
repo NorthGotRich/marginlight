@@ -1,6 +1,6 @@
-# Screen Draw — Project Status Report
+# Marginlight — Project Status Report
 
-**Product:** Screen Draw  
+**Product:** Marginlight  
 **Owner:** North  
 **Platform:** macOS 13+ (native AppKit overlay)  
 **Repository:** `NorthHavenLLC/on-screen-draw-tool`  
@@ -11,7 +11,7 @@
 
 ## 1. Overview
 
-Screen Draw is a native macOS overlay for **live screen annotation**. Users mark up whatever is already on screen — slides, demos, documents — without capturing or uploading pixels.
+Marginlight is a native macOS overlay for **live screen annotation**. Users mark up whatever is already on screen — slides, demos, documents — without capturing or uploading pixels.
 
 **Positioning**
 
@@ -21,7 +21,7 @@ Screen Draw is a native macOS overlay for **live screen annotation**. Users mark
 
 **Privacy stance**
 
-Screen Draw never requests Screen Recording or Accessibility. Exported PNGs contain only the user’s marks, not a screenshot of the display. Launch at Login is optional and off by default.
+Marginlight never requests Screen Recording or Accessibility. Exported PNGs contain only the user’s marks, not a screenshot of the display. Launch at Login is optional and off by default.
 
 **Identity**
 
@@ -77,7 +77,7 @@ Screen Draw never requests Screen Recording or Accessibility. Exported PNGs cont
 
 ## 3. Architecture
 
-Screen Draw splits **UI / overlay** from **pure geometry and recognition** so recognition and transforms stay testable without AppKit event delivery.
+Marginlight splits **UI / overlay** from **pure geometry and recognition** so recognition and transforms stay testable without AppKit event delivery.
 
 ```mermaid
 flowchart TB
@@ -117,8 +117,8 @@ flowchart TB
 
 ### Build artifacts
 
-- Daily: `./build-app.sh` → `ScreenDraw.app` in the project root  
-- Runtime expectation: copy to `/Applications/ScreenDraw.app` (Dock/Login Item often point there)  
+- Daily: `./build-app.sh` → `Marginlight.app` in the project root  
+- Runtime expectation: copy to `/Applications/Marginlight.app` for Dock and Launch at Login  
 - Store / TestFlight: open `ScreenDraw.xcodeproj` in full Xcode, sign, Archive  
 
 ---
@@ -286,8 +286,8 @@ flowchart LR
 
 ```sh
 ./build-app.sh
-cp -R ScreenDraw.app /Applications/
-open /Applications/ScreenDraw.app
+cp -R Marginlight.app /Applications/
+open /Applications/Marginlight.app
 ```
 
 Use the **/Applications** copy for Dock and Launch at Login.

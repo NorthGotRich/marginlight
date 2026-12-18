@@ -6,6 +6,8 @@ import UniformTypeIdentifiers
 import ScreenDrawCore
 #endif
 
+private let appName = "Marginlight"
+
 private let paletteColors: [(name: String, color: NSColor)] = [
     ("Red", .systemRed),
     ("Orange", .systemOrange),
@@ -246,7 +248,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "About Screen Draw"
+        window.title = "About \(appName)"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -287,7 +289,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         let versionLabel = label("Version \(version)", font: .systemFont(ofSize: 12), color: .secondaryLabelColor)
         let stack = NSStackView(views: [
             icon,
-            label("Screen Draw", font: .systemFont(ofSize: 20, weight: .semibold)),
+            label(appName, font: .systemFont(ofSize: 20, weight: .semibold)),
             versionLabel,
             blurb,
             label(copyright, font: .systemFont(ofSize: 11), color: .tertiaryLabelColor)
@@ -626,7 +628,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         let closeButton = iconButton(
             symbol: "xmark",
-            tooltip: "Hide toolbar — Screen Draw stays in the menu bar",
+            tooltip: "Hide toolbar — \(appName) stays in the menu bar",
             action: #selector(hideToolbar(_:))
         )
 
@@ -730,7 +732,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     private func createMainMenu() {
         let appMenu = NSMenu()
         appMenu.addItem(
-            withTitle: "About Screen Draw",
+            withTitle: "About \(appName)",
             action: #selector(showAbout),
             keyEquivalent: ""
         ).target = self
@@ -747,7 +749,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         ).target = self
         appMenu.addItem(.separator())
         appMenu.addItem(
-            withTitle: "Quit Screen Draw",
+            withTitle: "Quit \(appName)",
             action: #selector(quit),
             keyEquivalent: "q"
         ).target = self
@@ -763,13 +765,13 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
     private func createStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem.button {
-            button.toolTip = "Screen Draw"
-            button.setAccessibilityLabel("Screen Draw menu")
+            button.toolTip = appName
+            button.setAccessibilityLabel("\(appName) menu")
             button.title = "Draw"
             button.imagePosition = .imageLeading
             if let image = BrandImage.menuBarPencil() {
                 button.image = image
-            } else if let image = NSImage(systemSymbolName: "pencil.tip", accessibilityDescription: "Screen Draw") {
+            } else if let image = NSImage(systemSymbolName: "pencil.tip", accessibilityDescription: appName) {
                 image.isTemplate = true
                 button.image = image
             }
@@ -783,7 +785,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         showItem.image = NSImage(systemSymbolName: "macwindow", accessibilityDescription: nil)
         menu.addItem(showItem)
 
-        let aboutItem = NSMenuItem(title: "About Screen Draw", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: "About \(appName)", action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         aboutItem.image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)
         menu.addItem(aboutItem)
@@ -914,7 +916,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         launchAtLoginItem.image = NSImage(systemSymbolName: "arrow.clockwise.circle", accessibilityDescription: nil)
         menu.addItem(launchAtLoginItem)
 
-        let quitItem = NSMenuItem(title: "Quit Screen Draw", action: #selector(quit), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "Quit \(appName)", action: #selector(quit), keyEquivalent: "q")
         quitItem.target = self
         quitItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: nil)
         menu.addItem(quitItem)
