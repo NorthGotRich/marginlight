@@ -1,67 +1,63 @@
-# Screen Draw
+<p align="center">
+  <img src="docs/media/marginlight-icon.png" width="112" height="112" alt="Marginlight icon: a mint stroke crossing a screen outline">
+</p>
+<h1 align="center">Marginlight</h1>
+<p align="center"><strong>Draw over whatever’s on your Mac.</strong></p>
+<p align="center">Circle a detail, mark up a mockup, or guide someone through a demo without leaving the app you’re showing.</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-13%2B-182C34?logo=apple&amp;logoColor=white" alt="macOS 13 or later">
+  <img src="https://img.shields.io/badge/native-Swift%20%2B%20AppKit-BA4C32?logo=swift&amp;logoColor=white" alt="Native Swift and AppKit">
+  <img src="https://img.shields.io/badge/privacy-on--device-22745C" alt="On-device">
+  <img src="https://img.shields.io/badge/install-from%20source-395471" alt="Build from source">
+</p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#privacy">Privacy</a></p>
 
-Draw on your screen. Nothing leaves your Mac.
+![Marginlight drawing arrows, loops, and highlights over a staged macOS design review](docs/media/live-annotation.webp)
 
-Screen Draw is a native macOS overlay for live annotation: pen, highlighter, arrows, text, and a cursor halo. No account, no cloud, no screen recording.
+## Features
 
-## Install
+| When you want to… | Use |
+| --- | --- |
+| Mark up an app, slide, or document | Pen, highlighter, arrows, text, and eraser in a floating toolbar. Choose a color and stroke width, or open the custom color picker. |
+| Clean up a rough shape | Draw and hold briefly. Snap recognizes lines, arrows, boxes, ellipses, triangles, and open polylines. Keep holding and drag to resize or rotate before committing. |
+| Guide attention without drawing | Use the cursor halo or dim everything outside the pointer’s spotlight. Both work with Draw off, so you can still interact with the app underneath. |
+| Keep or clear your marks | Undo, clear, set marks to fade, or export them as a transparent PNG. The desktop underneath is not part of the export. |
 
-Requires macOS 13 or later and Xcode Command Line Tools.
+![Marginlight spotlight focusing on a control in a staged macOS document window](docs/media/spotlight.webp)
+
+*Both examples use staged content with Marginlight’s native annotation and toolbar rendering; no personal desktop data is shown.*
+
+## Quick start
+
+**Requires macOS 13 or later and Xcode Command Line Tools.** From a checkout of this repository:
 
 ```sh
 ./build-app.sh
-cp -R ScreenDraw.app /Applications/
-open /Applications/ScreenDraw.app
+cp -R Marginlight.app /Applications/
+open /Applications/Marginlight.app
 ```
 
-Use the copy in **/Applications**, not the one in this folder. Keep it in the Dock, and turn on **Launch at Login** in the menu-bar **Draw** menu so it comes back after reboot.
+Click **Draw** in the floating toolbar, mark up the screen, then press **Esc** to stop drawing. The **Draw** menu-bar item can show the toolbar again, customize the shortcut, or enable **Launch at Login**. The toolbar’s close button only hides it; choose **Quit Marginlight** to exit.
 
-For TestFlight and the Mac App Store, open `ScreenDraw.xcodeproj` in **full Xcode** (not only Command Line Tools):
+If you’re upgrading from **Screen Draw**, quit the old copy before opening Marginlight. If you enabled Launch at Login, check it again after installing the renamed app.
 
-1. `open ScreenDraw.xcodeproj`
-2. Select the **ScreenDraw** target → Signing & Capabilities
-3. Choose your Team (bundle ID is `com.northhaven.screendraw`)
-4. Product → Archive
+## Shortcuts
 
-If `xcodebuild` says the developer directory is Command Line Tools, switch it once:
-
-```sh
-sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-```
-
-Daily builds can still use `./build-app.sh`.
-
-There is no shortcut that *launches* Screen Draw. **⌃⌥D** only starts drawing once the app is already running.
-
-On launch a compact toolbar appears near the bottom of the screen, a **Draw** item is added to the menu bar, and a red halo follows the pointer. Click **Draw**, then mark up anything on screen. Press **Esc** to stop drawing.
-
-**✕** hides the toolbar; Screen Draw stays in the menu bar. **Show Toolbar** (or the Dock icon) brings it back. **Quit Screen Draw** in the menu actually quits.
-
-## Controls
-
-- **⌃⌥D** (Control + Option + D) — start or stop drawing (change this under **Drawing Shortcut…**)
-- **⌃⌥H** — toggle the cursor halo
-- **⌘Z** or **right-click** — undo
-- **Middle-click** (scroll wheel) — select a stroke; **left-drag** to move it; click empty space or **Esc** to deselect
-- **⌘⇧C** — clear
-- **⌘⇧S** — export a transparent PNG of the annotations only
-- **P / H / A / T / E** — pen, highlighter, arrow, text, eraser while drawing
-
-Toolbar extras:
-
-- **Halo** — demonstration bubble around the pointer. Works with Draw off, so you can click through slides.
-- **Spotlight** — dims the rest of the screen except around the pointer. Does not record the display.
-- **Auto-fade** — strokes disappear after a few seconds
-- **Snap** — on by default (GoodNotes-style). Draw a shape, then **hold still** (~⅓ second) without releasing. The stroke morphs into a clean shape; keep holding and **drag to scale or rotate**, then release to commit. Lift without holding and the stroke stays freehand.
-
-  Recognizes: **circles, ovals, triangles, boxes/squares, lines, arrows, and open polylines** (e.g. `L` / `[`). Open shapes also snap their ends to nearby existing corners within ~14pt. Press **Esc** while adjusting to reject the snap and keep freehand. Turn Snap off to disable recognition entirely.
-
-Click with the **text** tool to type a label. Drag with the **arrow** tool to place an arrow. Freehand a shaft with a V at the end, then hold to snap it into an arrow.
+| Shortcut | Action |
+| --- | --- |
+| `Control Option D` | Enter or exit drawing mode while Marginlight is running. |
+| `Escape` | Cancel the current action or leave drawing mode. |
+| `P` / `H` / `A` / `T` / `E` | Pen / highlighter / arrow / text / eraser while drawing. |
+| `Control Option H` | Toggle the cursor halo. |
+| `Command Z` or right-click | Undo a mark. |
+| Middle-click, then drag | Select and move a mark. |
+| `Command Shift C` | Clear the annotations. |
+| `Command Shift S` | Export the annotations as a PNG. |
 
 ## Privacy
 
-Screen Draw never asks for Screen Recording or Accessibility. Exported PNGs contain only your marks, not a screenshot. Launch at Login is optional and off until you turn it on.
+No account, cloud service, screen recording, or Accessibility permission. Marginlight draws on a separate layer and exports only the annotations. Launch at Login is optional.
 
-## Project report
+## Development
 
-For architecture, recent changes, and an improvements roadmap, see [docs/ScreenDraw-Project-Report.md](docs/ScreenDraw-Project-Report.md).
+Run `swift run ScreenDrawStateTests` for the drawing-state and geometry checks. For an archive or a signed build, open `ScreenDraw.xcodeproj` in full Xcode and configure signing for the `ScreenDraw` scheme. See the [project report](docs/ScreenDraw-Project-Report.md) for architecture and gestures.
